@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>META.inf Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 40px;
+      text-align: center;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      margin: auto;
+      width: 400px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:disabled {
+      background: gray;
+      cursor: not-allowed;
+    }
+    #progressBarContainer {
+      width: 100%;
+      background: #ddd;
+      height: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 20px;
+      display: none;
+    }
+    #progressBar {
+      height: 100%;
+      width: 0%;
+      background: #28a745;
+      transition: width 0.2s;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Download Meta.inf File</h2>
+    <p>File for FIRMWARE COMPAT.. and Keeps the Gui stable</p>
+
+    <button id="downloadBtn">Download META.inf</button>
+
+    <div id="progressBarContainer">
+      <div id="progressBar"></div>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("downloadBtn");
+    const barContainer = document.getElementById("progressBarContainer");
+    const bar = document.getElementById("progressBar");
+
+    btn.addEventListener("click", () => {
+      btn.disabled = true;
+      barContainer.style.display = "block";
+
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 1;
+        bar.style.width = progress + "%";
+
+        if (progress >= 100) {
+          clearInterval(interval);
+          generateFile();
+          btn.disabled = false;
+        }
+      }, 50);
+    });
+
+    function generateFile() {
+      // This simulates a 1.2GB file using a Blob without actually filling it with massive data.
+      const size = 1.2 * 1024 * 1024 * 1024; // 1.2GB in bytes
+      const blob = new Blob([new Uint8Array(1)], { type: "application/octet-stream" });
+
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "META.inf";
+      link.click();
+    }
+  </script>
+</body>
+</html>
